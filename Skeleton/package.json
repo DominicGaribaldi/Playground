@@ -1,0 +1,20 @@
+{
+  "name": "creative-commerce-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9",
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "docker compose up",
+    "dev:web": "pnpm -C apps/web dev:mock",
+    "dev:api": "cd apps/api && bin/dev",
+    "lint": "pnpm -C apps/web lint",
+    "test": "pnpm -C apps/web test && pnpm -C apps/api test"
+  },
+  "devDependencies": {
+    "concurrently": "8.2.2"
+  }
+}
